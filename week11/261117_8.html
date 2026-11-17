@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>for문</title>
+</head>
+<body>
+    <h3>for문으로 문자 크기 자동으로 키워보자</h3>
+    <hr>
+
+    <script>
+        for(let size = 10; size<= 35; size+=5){
+            document.write("<span ");
+            document.write("style='font-size:"+size+"px'>");
+            document.write(size + "px");
+            document.write("</span>");            
+        }
+        
+        document.write("<br>");
+
+        let n = prompt("0보다 큰수를 입력하세요:","");
+        let i = 0, sum = 0;
+
+        
+        while(i<=n){
+            sum +=i;
+            i++;
+        }
+
+        document.write("0에서 " + i + "까지의 합은" + sum + "입니다.");
+        
+    </script>
+    
+</body>
+</html>

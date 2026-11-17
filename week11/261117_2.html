@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스크립트는 어디에나 들어 갈수 있다</title>
+    <script>
+        function over(obj) {
+            obj.src ="hansung_night_original.png";
+        }
+        function out(obj) {
+            obj.src = "hansung_morning_original.png";
+        }
+    </script>
+</head>
+<body>
+    <img src = "hansung_morning_original.png" alt = "이미지"
+    onmouseover="over(this)"
+    onmouseout="out(this)">
+</body>
+</html>
