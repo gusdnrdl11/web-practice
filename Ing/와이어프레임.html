@@ -282,6 +282,37 @@
             font-size: 12px;
         }
 
+        .schedule-preview-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--line);
+            background: #fff;
+        }
+
+        .schedule-preview {
+            width: 100%;
+            min-width: 380px;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .schedule-preview th,
+        .schedule-preview td {
+            padding: 10px 12px;
+            border-top: 1px solid var(--line);
+            font-size: 12px;
+        }
+
+        .schedule-preview thead th {
+            color: var(--green);
+            background: #f5f7f3;
+        }
+
+        .schedule-preview tbody th {
+            color: var(--green);
+            background: #fafbf9;
+            text-align: center;
+        }
+
         .choice-box {
             min-height: 76px;
             padding-block: 8px 10px;
@@ -498,6 +529,61 @@
                         </fieldset>
                         <p class="note">성별 선택 영역은 16px 라디오와 세 항목을 모두 담도록 최소 76px 높이를 확보합니다.</p>
                     </div>
+                </section>
+            </div>
+        </section>
+
+        <section class="screen">
+            <div class="screen-heading">
+                <span>04</span>
+                <h2>학과 소개와 현재 수강 시간표</h2>
+            </div>
+            <div class="preview content-preview">
+                <aside class="content-sidebar">
+                    <div class="brand">HW.</div>
+                    <nav class="menu" aria-label="프로필 메뉴">
+                        <span>자기소개</span>
+                        <span>사진</span>
+                        <span>관심사</span>
+                        <span>학과 소개</span>
+                        <span>경력·하는 일</span>
+                        <span>Q&amp;A 방명록</span>
+                    </nav>
+                    <p class="audio-card">♫ 배경 음악<br>재생 · 음량 · 진행 위치</p>
+                    <span class="school-link">한성대학교 ↗</span>
+                </aside>
+                <section class="content-main">
+                    <p class="eyebrow">04 / DEPARTMENT</p>
+                    <h2>학과 소개</h2>
+                    <p>한성대학교 AI·소프트웨어학과</p>
+                    <div class="schedule-preview-wrap">
+                        <table class="schedule-preview">
+                            <caption class="note">현재 수강 과목</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">요일</th>
+                                    <th scope="col">시간</th>
+                                    <th scope="col">과목</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="rowgroup" rowspan="3">토요일</th>
+                                    <td>10:00–11:00</td>
+                                    <td>대학생활과진로 II (Q)</td>
+                                </tr>
+                                <tr>
+                                    <td>11:00–12:00</td>
+                                    <td>C프로그래밍(N)</td>
+                                </tr>
+                                <tr>
+                                    <td>15:00–16:00</td>
+                                    <td>AI와 SW 기초(Z)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="note">별도 시간표 메뉴 없이 학과 소개 안에 표시합니다.</p>
                 </section>
             </div>
         </section>
