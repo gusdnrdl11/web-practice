@@ -1976,3 +1976,289 @@ body[data-page]:not([data-page=home]) .audio-time {
         min-height: 320px
     }
 }
+
+/* 모바일 메인 화면은 주소 표시줄 높이 변화와 겹침을 고려해 한 화면 안에 배치합니다. */
+@media(max-width:680px) {
+    body[data-page=home] {
+        width: 100%;
+        height: 100vh;
+        height: 100svh;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    body[data-page=home] #site-shell {
+        width: 100%;
+        height: 100vh;
+        height: 100svh;
+        height: 100dvh;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+    }
+
+    body[data-page=home] .page-content {
+        width: 100%;
+        height: 100%;
+        padding: 0;
+    }
+
+    body[data-page=home] .hero-carousel {
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100svh;
+        height: 100dvh;
+        min-height: 0;
+        max-height: none;
+        margin: 0;
+    }
+
+    body[data-page=home] .hero-image {
+        object-fit: cover;
+    }
+
+    body[data-page=home] .site-sidebar {
+        position: fixed;
+        inset: 0;
+        z-index: 2;
+        display: block;
+        width: auto;
+        height: 100vh;
+        height: 100svh;
+        height: 100dvh;
+        min-height: 0;
+        margin: 0;
+        padding: max(14px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+        border: 0;
+        pointer-events: none;
+    }
+
+    body[data-page=home] .site-sidebar .brand {
+        display: inline-block;
+        margin: 0 0 8px;
+        color: #fff;
+        text-shadow: 0 1px 8px #000c;
+    }
+
+    body[data-page=home] .site-sidebar .sidebar-label {
+        display: none;
+    }
+
+    body[data-page=home] .site-sidebar .site-nav,
+    body[data-page]:not([data-page=home]) .site-nav {
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+        overflow: visible;
+        padding: 0;
+    }
+
+    body[data-page=home] .site-sidebar .site-nav a {
+        display: flex;
+        min-width: 0;
+        min-height: 32px;
+        align-items: center;
+        justify-content: center;
+        padding: 5px 3px;
+        border: 1px solid #ffffff38;
+        border-radius: 3px;
+        background: #10202b99;
+        color: #fff;
+        font-size: 11px;
+        line-height: 1.25;
+        text-align: center;
+        text-shadow: 0 1px 5px #000c;
+        white-space: normal;
+    }
+
+    body[data-page=home] .site-sidebar .site-nav a:hover,
+    body[data-page=home] .site-sidebar .site-nav a[aria-current=page] {
+        border-color: #ffffff9c;
+        background: #ffffff36;
+        color: #fff;
+    }
+
+    body[data-page]:not([data-page=home]) .site-sidebar .site-nav a {
+        display: flex;
+        min-width: 0;
+        min-height: 34px;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 4px;
+        background: #eeefeb;
+        color: #303a32;
+        font-size: 11px;
+        line-height: 1.25;
+        text-align: center;
+        white-space: normal;
+    }
+
+    body[data-page]:not([data-page=home]) .site-sidebar .site-nav a:hover,
+    body[data-page]:not([data-page=home]) .site-sidebar .site-nav a[aria-current=page] {
+        background: #dfe5db;
+        color: #202820;
+    }
+
+    body[data-page=home] .site-sidebar .sidebar-bottom {
+        position: fixed;
+        right: auto;
+        bottom: max(9px, env(safe-area-inset-bottom));
+        left: max(12px, env(safe-area-inset-left));
+        display: block;
+        width: min(232px, 68vw);
+        max-height: 42svh;
+        margin: 0;
+        padding: 0;
+        overflow-y: auto;
+        pointer-events: auto;
+    }
+
+    body[data-page=home] .site-sidebar .audio-player {
+        margin: 0 0 4px;
+        padding: 8px;
+        background: #101916d9;
+        border-color: #ffffff52;
+    }
+
+    body[data-page=home] .audio-player-heading {
+        margin-bottom: 5px;
+        font-size: 10px;
+    }
+
+    body[data-page=home] .audio-player-controls {
+        gap: 5px;
+    }
+
+    body[data-page=home] .audio-player-controls button {
+        width: 24px;
+        height: 24px;
+    }
+
+    body[data-page=home] .audio-player-controls input[type=range] {
+        width: 58px;
+    }
+
+    body[data-page=home] .audio-timeline {
+        margin: 6px 0 2px;
+    }
+
+    body[data-page=home] .audio-time,
+    body[data-page=home] .audio-player-status {
+        min-height: 0;
+        font-size: 9px;
+    }
+
+    body[data-page=home] .site-sidebar .school-link {
+        min-height: 32px;
+        padding: 8px 0 6px;
+        border-color: #ffffff9c;
+        color: #fff;
+        text-shadow: 0 1px 5px #000c;
+        font-size: 10px;
+    }
+
+    body[data-page=home] .site-sidebar .privacy-note,
+    body[data-page=home] .site-sidebar .sidebar-logout {
+        margin: 4px 0 0;
+        color: #ffffffc7;
+        font-size: 9px;
+        text-shadow: 0 1px 4px #000c;
+    }
+
+    body[data-page=home] .hero-caption {
+        top: 49%;
+        right: 6%;
+        left: 6%;
+        max-width: none;
+        transform: translateY(-50%);
+    }
+
+    body[data-page=home] .hero-caption h1 {
+        max-width: 100%;
+        font-size: clamp(30px, 9.2vw, 40px);
+        line-height: 1.24;
+        letter-spacing: -.065em;
+        overflow-wrap: anywhere;
+    }
+
+    body[data-page=department] .department-schedule-table-wrap {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    body[data-page=department] .department-schedule-table {
+        width: 100%;
+        min-width: 0;
+        table-layout: fixed;
+    }
+
+    body[data-page=department] .department-schedule-table caption {
+        padding: 10px 8px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    body[data-page=department] .department-schedule-table thead th:nth-child(1) {
+        width: 17%;
+    }
+
+    body[data-page=department] .department-schedule-table thead th:nth-child(2) {
+        width: 32%;
+    }
+
+    body[data-page=department] .department-schedule-table thead th:nth-child(3) {
+        width: 51%;
+    }
+
+    body[data-page=department] .department-schedule-table tbody th {
+        width: 17%;
+    }
+
+    body[data-page=department] .department-schedule-table tbody td:nth-child(1) {
+        width: 32%;
+        white-space: normal;
+    }
+
+    body[data-page=department] .department-schedule-table tbody td:last-child {
+        width: 51%;
+        overflow-wrap: anywhere;
+        word-break: keep-all;
+    }
+
+    body[data-page=department] .department-schedule-table th,
+    body[data-page=department] .department-schedule-table td {
+        padding: 9px 6px;
+        font-size: 11px;
+        line-height: 1.45;
+        vertical-align: middle;
+    }
+}
+
+/* 태블릿 너비에서는 시간표 열 폭만 고정해 긴 과목명이 화면 밖으로 나가지 않게 합니다. */
+@media(min-width:681px) and (max-width:950px) {
+    body[data-page=department] .department-schedule-table {
+        min-width: 0;
+        table-layout: fixed;
+    }
+
+    body[data-page=department] .department-schedule-table thead th:nth-child(1),
+    body[data-page=department] .department-schedule-table tbody th {
+        width: 17%;
+    }
+
+    body[data-page=department] .department-schedule-table thead th:nth-child(2),
+    body[data-page=department] .department-schedule-table tbody td:nth-child(1) {
+        width: 32%;
+        white-space: normal;
+    }
+
+    body[data-page=department] .department-schedule-table thead th:nth-child(3),
+    body[data-page=department] .department-schedule-table tbody td:last-child {
+        width: 51%;
+        overflow-wrap: anywhere;
+        word-break: keep-all;
+    }
+}
