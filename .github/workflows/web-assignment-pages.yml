@@ -1,13 +1,18 @@
-name: Deploy web assignment to GitHub Pages
+name: Deploy website to GitHub Pages
 
 on:
   push:
     branches:
       - main
     paths:
-      - Ing/**
-      - web_assignment/**
+      - index.html
+      - assets/**
+      - css/**
+      - image/**
+      - js/**
+      - pages/**
       - .github/workflows/web-assignment-pages.yml
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -27,23 +32,36 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Prepare static site files
+
+      - name: Keep only website files in the Pages root
+        shell: bash
         run: |
-          SITE_DIR=web_assignment
-          if [ ! -d "$SITE_DIR" ]; then
-            SITE_DIR=Ing
-          fi
-          test -f "$SITE_DIR/index.html"
-          mkdir -p _site/assets/audio
-          cp "$SITE_DIR/index.html" _site/index.html
-          cp -R "$SITE_DIR/css" "$SITE_DIR/js" "$SITE_DIR/pages" "$SITE_DIR/image" _site/
-          cp "$SITE_DIR"/assets/audio/*.mp3 _site/assets/audio/
-      - name: Upload Pages artifact
+          excluded="$RUNNER_TEMP/pages-excluded"
+          mkdir -p "$excluded"
+
+          while IFS= read -r -d '' entry; do
+            case "$entry" in
+              index.html|assets|css|image|js|pages|.git|.github)
+                ;;
+              *)
+                if [ -e "$entry" ] || [ -L "$entry" ]; then
+                  mv -- "$entry" "$excluded/"
+                fi
+                ;;
+            esac
+          done < <(git ls-tree -z --name-only HEAD)
+
+          test -f index.html
+          test -d assets/audio
+          find assets/audio -maxdepth 1 -type f -iname '*.mp3' -print -quit | grep -q .
+
+      - name: Upload Pages artifact from repository root
         uses: actions/upload-pages-artifact@v4
         with:
           path: '.'
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

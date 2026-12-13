@@ -37,4 +37,4 @@ HTML, CSS, Vanilla JavaScript로 만든 이메일 진입형 개인 프로필 과
 
 ## 배포
 
-저장소 루트의 GitHub Actions 워크플로는 web_assignment 폴더가 있으면 그 사이트를, 없으면 현재 Ing 폴더를 GitHub Pages에 배포합니다. Windows에서 Ing 폴더가 다른 프로세스에 잠겨 있어 이름 변경은 아직 완료되지 않았습니다. 워크플로는 설계 문서와 원본 보관 폴더를 Pages 결과물에 넣지 않습니다. 저장소 설정에서 Pages 배포 소스를 GitHub Actions로 지정해야 합니다.
+홈페이지 파일은 저장소 최상위에 있습니다. `index.html`이 진입점이고 `css/`, `js/`, `pages/`, `image/`, `assets/audio/`를 함께 사용합니다. `.github/workflows/web-assignment-pages.yml` 하나가 Pages 배포를 담당하며 artifact 경로는 `.`입니다. workflow는 실행 환경에서 사이트 파일만 artifact에 남기고, 설계 문서·수업 폴더·`Ing/원본 before/`는 제외합니다. GitHub 저장소 설정에서 Pages 배포 소스가 GitHub Actions인지 확인한 뒤 배포할 수 있습니다.
