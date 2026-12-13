@@ -1,1 +1,1 @@
-﻿배경 음악을 assets/audio/profile.mp3 파일로 추가하면 플레이어에서 재생됩니다. 외부 URL이나 API는 사용하지 않습니다. 사용 권한이 확인된 MP3 파일을 추가하세요.
+배경 음악 플레이어는 이 폴더의 정적 MP3 파일 네 곡을 파일명 자연 순서로 재생합니다: profile.mp3, profile2.mp3, profile3.mp3, profile4.mp3. 마지막 곡 다음에는 첫 곡으로 돌아갑니다. 새 곡을 추가하면 js/app.js의 trackFiles 목록에도 파일명을 등록해 주세요. 외부 URL이나 API는 사용하지 않습니다. 사용 권한이 확인된 MP3 파일만 추가하세요.

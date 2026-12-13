@@ -140,7 +140,9 @@
     const title = document.createElement('span'); title.textContent = '배경 음악';
     heading.append(icon, title);
     const audio = document.createElement('audio');
-    const tracks = ['../assets/audio/profile.mp3'];
+    const trackFiles = ['profile.mp3', 'profile2.mp3', 'profile3.mp3', 'profile4.mp3']
+      .sort((left, right) => left.localeCompare(right, 'en', { numeric: true, sensitivity: 'base' }));
+    const tracks = trackFiles.map(file => `../assets/audio/${file}`);
     audio.loop = false; audio.preload = 'metadata';
     const controls = document.createElement('div'); controls.className = 'audio-player-controls';
     const toggle = document.createElement('button'); toggle.type = 'button'; toggle.className = 'audio-play-toggle';
@@ -158,7 +160,7 @@
 
     let saved = {};
     try { saved = readJSON(sessionStorage, KEYS.music, {}); } catch { saved = {}; }
-    let trackIndex = Number.isInteger(saved.trackIndex) && saved.trackIndex >= 0 ? saved.trackIndex % tracks.length : 0;
+    let trackIndex = Number.isInteger(saved.trackIndex) && saved.trackIndex >= 0 && saved.trackIndex < tracks.length ? saved.trackIndex : 0;
     audio.src = tracks[trackIndex];
     const state = {
       currentTime: Number.isFinite(saved.currentTime) ? saved.currentTime : 0,
@@ -166,10 +168,11 @@
       muted: Boolean(saved.muted),
       playing: saved.playing === undefined || saved.playing === true
     };
+    let shouldResume = state.playing;
     audio.volume = state.volume; audio.muted = state.muted; volume.value = String(state.volume);
 
     function saveState() {
-      try { sessionStorage.setItem(KEYS.music, JSON.stringify({ currentTime: Number.isFinite(audio.currentTime) ? audio.currentTime : state.currentTime, volume: audio.volume, muted: audio.muted, playing: !audio.paused, trackIndex })); } catch { /* 저장이 막혀도 음악 조작은 계속 허용합니다. */ }
+      try { sessionStorage.setItem(KEYS.music, JSON.stringify({ currentTime: Number.isFinite(audio.currentTime) ? audio.currentTime : state.currentTime, volume: audio.volume, muted: audio.muted, playing: shouldResume, trackIndex })); } catch { /* 저장이 막혀도 음악 조작은 계속 허용합니다. */ }
     }
     function formatTime(seconds) {
       if (!Number.isFinite(seconds)) return '0:00';
@@ -190,9 +193,9 @@
     }
     toggle.addEventListener('click', async () => {
       if (audio.paused) {
-        try { await audio.play(); status.textContent = ''; }
-        catch { status.textContent = '음악을 불러오지 못했습니다. MP3 파일을 확인해 주세요.'; }
-      } else { audio.pause(); }
+        try { await audio.play(); shouldResume = true; status.textContent = ''; }
+        catch { shouldResume = false; status.textContent = '음악을 재생할 수 없습니다. MP3 파일을 확인해 주세요.'; }
+      } else { shouldResume = false; audio.pause(); }
       saveState(); updateControls();
     });
     mute.addEventListener('click', () => { audio.muted = !audio.muted; saveState(); updateControls(); });
@@ -201,20 +204,27 @@
     audio.addEventListener('timeupdate', () => { updateProgress(); saveState(); });
     audio.addEventListener('loadedmetadata', updateProgress);
     audio.addEventListener('ended', () => {
+      if (!shouldResume) return;
       trackIndex = (trackIndex + 1) % tracks.length;
       state.currentTime = 0;
       audio.src = tracks[trackIndex];
       audio.load();
-      audio.play().catch(() => { status.textContent = '재생 버튼을 눌러 음악을 계속 들어주세요.'; });
       saveState();
     });
-    audio.addEventListener('play', updateControls);
+    audio.addEventListener('play', () => { updateControls(); saveState(); });
     audio.addEventListener('pause', updateControls);
     audio.addEventListener('error', () => { status.textContent = 'MP3 파일을 불러오지 못했습니다. 파일을 확인해 주세요.'; });
     window.addEventListener('pagehide', saveState);
     audio.addEventListener('loadedmetadata', () => {
       if (state.currentTime > 0 && state.currentTime < audio.duration) audio.currentTime = state.currentTime;
-      if (state.playing) audio.play().catch(() => { status.textContent = '재생 버튼을 눌러 음악을 시작해 주세요.'; });
+      if (shouldResume) {
+        audio.play().then(() => { status.textContent = ''; saveState(); }).catch(() => {
+          shouldResume = false;
+          status.textContent = '자동 재생을 시작할 수 없습니다. 재생 버튼을 눌러 주세요.';
+          saveState();
+          updateControls();
+        });
+      }
     });
     audio.load();
     updateControls();
@@ -225,25 +235,94 @@
     const image = document.querySelector('[data-carousel-image]');
     window.clearInterval(window.profileCarouselTimer);
     if (!image) return;
+    const layers = [image, document.querySelector('[data-carousel-image-next]')].filter(Boolean);
+    if (layers.length !== 2) return;
     const imageBase = isEntry ? 'image/' : '../image/';
     const files = [`${imageBase}main_1.png`, `${imageBase}main_2.png`, `${imageBase}main_3.png`];
     const count = document.querySelector('[data-carousel-count]');
-    const progress = document.querySelector('[data-carousel-progress]');
     let current = 0;
+    let target = 0;
+    let activeLayer = 0;
+    let queuedIndex = null;
+    let transitioning = false;
     let timer;
+    const slideLabel = index => isEntry ? '' : `프로필 대표 이미지 ${index + 1}`;
+    const setCount = index => { if (count) count.textContent = String(index + 1).padStart(2, '0'); };
+    const wrap = index => (index + files.length) % files.length;
+
     const show = index => {
-      current = (index + files.length) % files.length;
-      image.style.opacity = '0.25';
-      window.setTimeout(() => {
-        image.src = files[current]; image.alt = `프로필 대표 이미지 ${current + 1}`;
-        image.style.opacity = '1';
-      }, 160);
-      count.textContent = String(current + 1).padStart(2, '0');
-      if (progress) { progress.style.transition = 'none'; progress.style.width = '0'; void progress.offsetWidth; progress.style.transition = 'width 5s linear'; progress.style.width = '100%'; }
+      const next = wrap(index);
+      if (transitioning) { queuedIndex = next; target = next; return; }
+      if (next === current) return;
+
+      transitioning = true;
+      target = next;
+      setCount(next);
+      const outgoing = layers[activeLayer];
+      const incoming = layers[1 - activeLayer];
+      let started = false;
+      let finished = false;
+      let fallbackTimer;
+
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        window.clearTimeout(fallbackTimer);
+        incoming.removeEventListener('transitionend', onTransitionEnd);
+        outgoing.src = files[next];
+        outgoing.alt = slideLabel(next);
+        outgoing.setAttribute('aria-hidden', 'true');
+        incoming.removeAttribute('aria-hidden');
+        outgoing.style.transition = 'none';
+        outgoing.classList.remove('is-visible');
+        void outgoing.offsetWidth;
+        outgoing.style.removeProperty('transition');
+        activeLayer = 1 - activeLayer;
+        current = next;
+        transitioning = false;
+        setCount(current);
+        const queued = queuedIndex;
+        queuedIndex = null;
+        if (queued !== null && queued !== current) show(queued);
+      };
+      const onTransitionEnd = event => {
+        if (event.target === incoming && event.propertyName === 'opacity') finish();
+      };
+      const startFade = () => {
+        if (started || finished) return;
+        started = true;
+        incoming.onload = null;
+        incoming.onerror = null;
+        incoming.classList.remove('is-visible');
+        void incoming.offsetWidth;
+        incoming.addEventListener('transitionend', onTransitionEnd);
+        window.requestAnimationFrame(() => {
+          incoming.classList.add('is-visible');
+          fallbackTimer = window.setTimeout(finish, 2100);
+        });
+      };
+
+      incoming.onload = startFade;
+      incoming.onerror = () => {
+        incoming.onload = null;
+        incoming.onerror = null;
+        transitioning = false;
+        queuedIndex = null;
+        setCount(current);
+      };
+      incoming.alt = slideLabel(next);
+      incoming.src = files[next];
+      if (incoming.complete && incoming.naturalWidth > 0) startFade();
     };
     const restart = () => { window.clearInterval(timer); timer = window.setInterval(() => show(current + 1), 5000); window.profileCarouselTimer = timer; };
-    document.querySelector('[data-carousel-prev]')?.addEventListener('click', () => { show(current - 1); restart(); });
-    document.querySelector('[data-carousel-next]')?.addEventListener('click', () => { show(current + 1); restart(); });
+    const move = amount => {
+      const base = transitioning ? target : current;
+      show(base + amount);
+      restart();
+    };
+    document.querySelector('[data-carousel-prev]')?.addEventListener('click', () => move(-1));
+    document.querySelector('[data-carousel-next]')?.addEventListener('click', () => move(1));
+    for (const file of files.slice(1)) { const preload = new Image(); preload.src = file; }
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) restart();
   }
 
