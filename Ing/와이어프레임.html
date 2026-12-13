@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>이현욱 프로필 홈페이지 와이어프레임</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #202620;
+            --muted: #717970;
+            --paper: #f4f4f1;
+            --line: #d9dcd5;
+            --green: #526451;
+            font-family: Arial, "Noto Sans KR", sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.6;
+        }
+
+        main {
+            width: min(1440px, 100%);
+            margin: auto;
+            padding: 36px clamp(18px, 4vw, 60px) 70px;
+        }
+
+        h1,
+        h2,
+        p {
+            margin-top: 0;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro p,
+        .note {
+            color: var(--muted);
+        }
+
+        .screen {
+            margin: 30px 0 44px;
+        }
+
+        .screen-heading {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .screen-heading span,
+        .eyebrow {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .13em;
+        }
+
+        .preview {
+            position: relative;
+            min-height: 470px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            background: #dfe2dc;
+        }
+
+        .entry-preview {
+            display: grid;
+            place-items: center;
+            background:
+                linear-gradient(90deg, rgba(9, 20, 27, .66), rgba(9, 20, 27, .12)),
+                url("image/1.png") center / cover;
+        }
+
+        .wordmark {
+            position: absolute;
+            top: 22px;
+            left: 26px;
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -.08em;
+        }
+
+        .entry-card {
+            width: min(410px, calc(100% - 32px));
+            padding: 30px;
+            background: rgba(250, 250, 247, .96);
+            box-shadow: 0 16px 50px rgba(0, 0, 0, .16);
+        }
+
+        .entry-card h2 {
+            margin-bottom: 6px;
+            font-size: 27px;
+        }
+
+        .entry-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .fake-label {
+            display: block;
+            margin: 18px 0 7px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .fake-input {
+            height: 45px;
+            border: 1px solid var(--line);
+            background: #fff;
+        }
+
+        .fake-check {
+            display: flex;
+            gap: 9px;
+            align-items: flex-start;
+            margin: 16px 0;
+            color: #596158;
+            font-size: 12px;
+        }
+
+        .fake-button {
+            padding: 12px 16px;
+            background: var(--ink);
+            color: #fff;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .home-preview {
+            min-height: 540px;
+            background:
+                linear-gradient(90deg, rgba(10, 18, 20, .68), rgba(10, 18, 20, .12)),
+                url("image/2.png") center / cover;
+            color: #fff;
+        }
+
+        .home-preview .wordmark {
+            z-index: 1;
+        }
+
+        .sidebar {
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 230px;
+            padding: 76px 24px 22px;
+            background: rgba(20, 28, 27, .28);
+        }
+
+        .sidebar-label {
+            margin: 0 0 12px;
+            color: rgba(255, 255, 255, .74);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: .14em;
+        }
+
+        .menu {
+            display: grid;
+            gap: 3px;
+        }
+
+        .menu span {
+            padding: 8px 9px;
+            font-size: 13px;
+        }
+
+        .menu span:first-child {
+            background: rgba(255, 255, 255, .18);
+        }
+
+        .home-copy {
+            position: absolute;
+            left: clamp(260px, 25vw, 380px);
+            top: 50%;
+            transform: translateY(-50%);
+            max-width: 660px;
+        }
+
+        .home-copy .eyebrow {
+            color: rgba(255, 255, 255, .85);
+        }
+
+        .home-copy h2 {
+            margin: 12px 0 0;
+            font-size: clamp(38px, 6vw, 74px);
+            font-weight: 500;
+            letter-spacing: -.06em;
+            line-height: 1.13;
+        }
+
+        .home-note {
+            position: absolute;
+            right: 20px;
+            bottom: 18px;
+            color: rgba(255, 255, 255, .78);
+            font-size: 11px;
+        }
+
+        .content-preview {
+            display: grid;
+            grid-template-columns: 225px minmax(0, 1fr);
+            min-height: 460px;
+            background: var(--paper);
+        }
+
+        .content-sidebar {
+            display: flex;
+            flex-direction: column;
+            padding: 24px 18px;
+            border-right: 1px solid var(--line);
+            background: #fafaf8;
+        }
+
+        .content-sidebar .brand {
+            margin-bottom: 32px;
+            color: var(--ink);
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .content-sidebar .menu span {
+            color: #555d55;
+        }
+
+        .audio-card {
+            margin-top: auto;
+            padding: 12px;
+            border: 1px solid var(--line);
+            background: #fff;
+            font-size: 11px;
+        }
+
+        .content-main {
+            min-width: 0;
+            padding: clamp(24px, 5vw, 58px);
+        }
+
+        .content-main h2 {
+            margin-bottom: 7px;
+            font-size: clamp(26px, 4vw, 40px);
+            letter-spacing: -.05em;
+        }
+
+        .form-card {
+            max-width: 760px;
+            margin-top: 24px;
+            padding: 22px;
+            border: 1px solid var(--line);
+            background: #fff;
+        }
+
+        .form-card > p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .choice-box {
+            padding: 3px 12px;
+            border: 1px solid #aaa;
+        }
+
+        .choice-box legend {
+            padding: 0 4px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .choices {
+            display: flex;
+            gap: 16px;
+            padding: 1px 0;
+            color: #586258;
+            font-size: 12px;
+        }
+
+        .choices span {
+            display: grid;
+            justify-items: center;
+            gap: 2px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border: 1px solid #778078;
+            border-radius: 50%;
+        }
+
+        .dot.selected {
+            border: 4px solid var(--green);
+        }
+
+        .note {
+            margin: 10px 0 0;
+            font-size: 12px;
+        }
+
+        @media (max-width: 720px) {
+            main {
+                padding-top: 24px;
+            }
+
+            .preview {
+                min-height: 390px;
+            }
+
+            .home-preview {
+                min-height: 520px;
+            }
+
+            .sidebar {
+                width: 170px;
+                padding-inline: 16px;
+            }
+
+            .home-copy {
+                left: 190px;
+                right: 18px;
+            }
+
+            .content-preview {
+                grid-template-columns: 1fr;
+            }
+
+            .content-sidebar {
+                padding: 16px;
+                border-right: 0;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .content-sidebar .brand {
+                margin-bottom: 12px;
+            }
+
+            .content-sidebar .menu {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .audio-card {
+                margin-top: 14px;
+            }
+
+            .content-main {
+                padding: 24px 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .home-preview {
+                min-height: 470px;
+            }
+
+            .sidebar {
+                width: 142px;
+                padding-inline: 11px;
+            }
+
+            .home-copy {
+                left: 154px;
+                right: 12px;
+            }
+
+            .home-copy h2 {
+                font-size: 38px;
+            }
+
+            .home-note {
+                left: 154px;
+            }
+
+            .entry-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header class="intro">
+            <p class="eyebrow">CURRENT SITE WIREFRAME</p>
+            <h1>이현욱 개인 프로필 홈페이지</h1>
+            <p>현재 사이트의 주요 화면 배치와 메뉴 구성을 보여주는 참고용 와이어프레임입니다.</p>
+        </header>
+
+        <section class="screen">
+            <div class="screen-heading">
+                <span>01</span>
+                <h2>이메일 진입 화면</h2>
+            </div>
+            <div class="preview entry-preview">
+                <a class="wordmark" href="index.html">HW.</a>
+                <div class="entry-card">
+                    <p class="eyebrow">PERSONAL PROFILE</p>
+                    <h2>반갑습니다.<br>이현욱의 기록입니다.</h2>
+                    <p>이메일 주소와 저장 안내를 확인하고 입장합니다.</p>
+                    <span class="fake-label">이메일 주소</span>
+                    <div class="fake-input" aria-hidden="true"></div>
+                    <div class="fake-check"><span aria-hidden="true">□</span><span>이메일이 이 브라우저에 저장되는 점을 확인했습니다.</span></div>
+                    <div class="fake-button">프로필 둘러보기 ↗</div>
+                </div>
+            </div>
+            <p class="note">배경 이미지는 자동 전환되며 화면에는 슬라이드 조작 버튼을 두지 않습니다.</p>
+        </section>
+
+        <section class="screen">
+            <div class="screen-heading">
+                <span>02</span>
+                <h2>메인 화면</h2>
+            </div>
+            <div class="preview home-preview">
+                <a class="wordmark" href="index.html">HW.</a>
+                <aside class="sidebar">
+                    <p class="sidebar-label">PERSONAL PROFILE</p>
+                    <nav class="menu" aria-label="프로필 메뉴">
+                        <span>자기소개</span>
+                        <span>사진</span>
+                        <span>관심사</span>
+                        <span>학과 소개</span>
+                        <span>경력·하는 일</span>
+                        <span>Q&amp;A 방명록</span>
+                    </nav>
+                    <p class="audio-card">♫ 배경 음악　Ⅱ　🔊　음량</p>
+                </aside>
+                <div class="home-copy">
+                    <h2>천천히 배우고,<br>직접 만들어 봅니다.</h2>
+                </div>
+                <p class="home-note">배경 이미지 자동 순환 · 수동 조작 UI 없음</p>
+            </div>
+            <p class="note">배경은 5초마다 1.8초 크로스페이드로 바뀝니다. HW를 누르면 메인으로 이동합니다.</p>
+        </section>
+
+        <section class="screen">
+            <div class="screen-heading">
+                <span>03</span>
+                <h2>내부 페이지와 방명록 예시</h2>
+            </div>
+            <div class="preview content-preview">
+                <aside class="content-sidebar">
+                    <div class="brand">HW.</div>
+                    <nav class="menu" aria-label="프로필 메뉴">
+                        <span>자기소개</span>
+                        <span>사진</span>
+                        <span>관심사</span>
+                        <span>학과 소개</span>
+                        <span>경력·하는 일</span>
+                        <span>Q&amp;A 방명록</span>
+                    </nav>
+                    <p class="audio-card">♫ 배경 음악<br>재생 · 음량 · 진행 위치</p>
+                </aside>
+                <section class="content-main">
+                    <p class="eyebrow">07 / Q&amp;A GUESTBOOK</p>
+                    <h2>질문과 의견</h2>
+                    <p>남겨주신 내용은 이 브라우저에 저장됩니다.</p>
+                    <div class="form-card">
+                        <h3>편하게 남겨주세요.</h3>
+                        <span class="fake-label">닉네임</span>
+                        <div class="fake-input" aria-hidden="true"></div>
+                        <fieldset class="choice-box">
+                            <legend>성별</legend>
+                            <div class="choices" aria-hidden="true">
+                                <span><i class="dot"></i>남성</span>
+                                <span><i class="dot"></i>여성</span>
+                                <span><i class="dot selected"></i>응답 안 함</span>
+                            </div>
+                        </fieldset>
+                        <p class="note">성별 선택 영역은 라디오 버튼 높이에 맞춰 세로 여백을 줄였습니다.</p>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

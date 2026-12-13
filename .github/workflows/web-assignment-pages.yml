@@ -5,6 +5,7 @@ on:
     branches:
       - main
     paths:
+      - Ing/**
       - web_assignment/**
       - .github/workflows/web-assignment-pages.yml
 
@@ -30,10 +31,15 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Prepare static site files
         run: |
+          SITE_DIR=web_assignment
+          if [ ! -d "$SITE_DIR" ]; then
+            SITE_DIR=Ing
+          fi
+          test -f "$SITE_DIR/index.html"
           mkdir -p _site/assets/audio
-          cp web_assignment/index.html _site/index.html
-          cp -R web_assignment/css web_assignment/js web_assignment/pages web_assignment/image _site/
-          cp web_assignment/assets/audio/*.mp3 _site/assets/audio/
+          cp "$SITE_DIR/index.html" _site/index.html
+          cp -R "$SITE_DIR/css" "$SITE_DIR/js" "$SITE_DIR/pages" "$SITE_DIR/image" _site/
+          cp "$SITE_DIR"/assets/audio/*.mp3 _site/assets/audio/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:

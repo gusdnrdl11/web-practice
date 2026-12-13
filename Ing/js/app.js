@@ -238,26 +238,21 @@
     const layers = [image, document.querySelector('[data-carousel-image-next]')].filter(Boolean);
     if (layers.length !== 2) return;
     const imageBase = isEntry ? 'image/' : '../image/';
-    const files = [`${imageBase}main_1.png`, `${imageBase}main_2.png`, `${imageBase}main_3.png`];
-    const count = document.querySelector('[data-carousel-count]');
+    const files = [`${imageBase}1.png`, `${imageBase}2.png`, `${imageBase}3.png`];
     let current = 0;
-    let target = 0;
     let activeLayer = 0;
     let queuedIndex = null;
     let transitioning = false;
     let timer;
     const slideLabel = index => isEntry ? '' : `프로필 대표 이미지 ${index + 1}`;
-    const setCount = index => { if (count) count.textContent = String(index + 1).padStart(2, '0'); };
     const wrap = index => (index + files.length) % files.length;
 
     const show = index => {
       const next = wrap(index);
-      if (transitioning) { queuedIndex = next; target = next; return; }
+      if (transitioning) { queuedIndex = next; return; }
       if (next === current) return;
 
       transitioning = true;
-      target = next;
-      setCount(next);
       const outgoing = layers[activeLayer];
       const incoming = layers[1 - activeLayer];
       let started = false;
@@ -280,7 +275,6 @@
         activeLayer = 1 - activeLayer;
         current = next;
         transitioning = false;
-        setCount(current);
         const queued = queuedIndex;
         queuedIndex = null;
         if (queued !== null && queued !== current) show(queued);
@@ -308,20 +302,12 @@
         incoming.onerror = null;
         transitioning = false;
         queuedIndex = null;
-        setCount(current);
       };
       incoming.alt = slideLabel(next);
       incoming.src = files[next];
       if (incoming.complete && incoming.naturalWidth > 0) startFade();
     };
     const restart = () => { window.clearInterval(timer); timer = window.setInterval(() => show(current + 1), 5000); window.profileCarouselTimer = timer; };
-    const move = amount => {
-      const base = transitioning ? target : current;
-      show(base + amount);
-      restart();
-    };
-    document.querySelector('[data-carousel-prev]')?.addEventListener('click', () => move(-1));
-    document.querySelector('[data-carousel-next]')?.addEventListener('click', () => move(1));
     for (const file of files.slice(1)) { const preload = new Image(); preload.src = file; }
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) restart();
   }
@@ -625,18 +611,6 @@
       } catch (issue) { setError(issue.message || '저장에 실패했습니다. 입력과 기존 기록을 유지했습니다.'); }
     });
     form.addEventListener('reset', () => window.setTimeout(() => { range.value = '5'; ratingValue.value = '5점'; setReply(false); error.textContent = ''; success.textContent = ''; }, 0));
-    document.getElementById('clear-all').addEventListener('click', () => {
-      if (!window.confirm('이 사이트의 저장 정보(이메일과 방명록, 작성자 정보, 현재 탭 입장 상태)를 모두 삭제할까요? 삭제 후에는 복구할 수 없습니다.')) return;
-      const previous = {};
-      try {
-        Object.values(KEYS).forEach(key => { const storage = key === KEYS.session ? sessionStorage : localStorage; previous[key] = storage.getItem(key); });
-        Object.values(KEYS).forEach(key => (key === KEYS.session ? sessionStorage : localStorage).removeItem(key));
-        window.location.href = '../index.html';
-      } catch {
-        Object.entries(previous).forEach(([key, value]) => { try { const storage = key === KEYS.session ? sessionStorage : localStorage; if (value === null) storage.removeItem(key); else storage.setItem(key, value); } catch { /* 가능한 키만 복원합니다. */ } });
-        setError('일부 저장 정보 삭제에 실패했습니다. 다시 시도해 주세요.');
-      }
-    });
     window.addEventListener('storage', event => { if (event.key === KEYS.guestbook || event.key === KEYS.authors) render(); });
     render();
   }
