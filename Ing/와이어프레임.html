@@ -244,6 +244,20 @@
             font-size: 11px;
         }
 
+        .school-link {
+            display: block;
+            margin-top: 12px;
+            padding-top: 9px;
+            border-top: 1px solid rgba(255, 255, 255, .42);
+            color: #fff;
+            font-size: 11px;
+        }
+
+        .content-sidebar .school-link {
+            border-color: var(--line);
+            color: var(--ink);
+        }
+
         .content-main {
             min-width: 0;
             padding: clamp(24px, 5vw, 58px);
@@ -297,8 +311,8 @@
         }
 
         .dot {
-            width: 14px;
-            height: 14px;
+            width: 16px;
+            height: 16px;
             border: 1px solid #778078;
             border-radius: 50%;
         }
@@ -412,7 +426,7 @@
                     <p>이메일 주소와 저장 안내를 확인하고 입장합니다.</p>
                     <span class="fake-label">이메일 주소</span>
                     <div class="fake-input" aria-hidden="true"></div>
-                    <div class="fake-check"><span aria-hidden="true">□</span><span>이메일이 이 브라우저에 저장되는 점을 확인했습니다.</span></div>
+                    <div class="fake-check"><span aria-hidden="true">□</span><span>입력한 이메일이 이 브라우저에 저장되는 것에 동의합니다.</span></div>
                     <div class="fake-button">프로필 둘러보기 ↗</div>
                 </div>
             </div>
@@ -437,13 +451,14 @@
                         <span>Q&amp;A 방명록</span>
                     </nav>
                     <p class="audio-card">♫ 배경 음악　Ⅱ　🔊　음량</p>
+                    <span class="school-link">한성대학교 ↗</span>
                 </aside>
                 <div class="home-copy">
                     <h2>천천히 배우고,<br>직접 만들어 봅니다.</h2>
                 </div>
                 <p class="home-note">배경 이미지 자동 순환 · 수동 조작 UI 없음</p>
             </div>
-            <p class="note">배경은 5초마다 1.8초 크로스페이드로 바뀝니다. HW를 누르면 메인으로 이동합니다.</p>
+            <p class="note">배경은 5초마다 1.8초 크로스페이드로 바뀝니다. 음악은 입장 후 자동으로 시작하고 HW를 누르면 메인으로 이동합니다.</p>
         </section>
 
         <section class="screen">
@@ -463,6 +478,7 @@
                         <span>Q&amp;A 방명록</span>
                     </nav>
                     <p class="audio-card">♫ 배경 음악<br>재생 · 음량 · 진행 위치</p>
+                    <span class="school-link">한성대학교 ↗</span>
                 </aside>
                 <section class="content-main">
                     <p class="eyebrow">07 / Q&amp;A GUESTBOOK</p>
