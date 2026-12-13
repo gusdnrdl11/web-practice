@@ -848,8 +848,8 @@ img {
 }
 
 fieldset.form-field {
-    height: 47px;
-    padding-block: 0
+    min-height: 60px;
+    padding-block: 4px
 }
 
 .form-field>span,
@@ -872,7 +872,7 @@ fieldset.form-field {
 
 .form-field legend {
     padding: 0;
-    margin-bottom: 0;
+    margin-bottom: 4px;
     font-size: 12px;
     font-weight: 600
 }
